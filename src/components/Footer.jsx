@@ -82,8 +82,8 @@ const Footer = () => {
             <span>© {currentYear} Racenza. All rights reserved.</span>
             <span className="hidden md:inline text-gray-600">|</span>
             <div className="flex gap-4">
-              <a href="#privacy" className="hover:text-white transition-colors">Privacy Policy</a>
-              <a href="#terms" className="hover:text-white transition-colors">Terms of Service</a>
+              <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+              <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
             </div>
           </div>
 

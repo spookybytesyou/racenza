@@ -2,13 +2,9 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Briefcase, MapPin, Building2, Clock, ArrowRight, Loader2 } from 'lucide-react';
-import ApplyModal from '../components/ApplyModal';
-
 const CareersPage = () => {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [activeJobTitle, setActiveJobTitle] = useState('');
 
   // Fetch jobs dynamically on mount
   useEffect(() => {
@@ -26,11 +22,6 @@ const CareersPage = () => {
         setLoading(false);
       });
   }, []);
-
-  const handleApplyClick = (jobTitle) => {
-    setActiveJobTitle(jobTitle);
-    setModalOpen(true);
-  };
 
   const fadeUp = {
     hidden: { opacity: 0, y: 25 },
@@ -193,12 +184,12 @@ const CareersPage = () => {
                       <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
                     </Link>
 
-                    <button
-                      onClick={() => handleApplyClick(job.title)}
+                    <a
+                      href={`mailto:info@racenza.com?subject=Application for ${encodeURIComponent(job.title)}`}
                       className="btn-luxury-gold px-5 py-2.5 rounded-full text-xs font-semibold"
                     >
-                      Apply Now
-                    </button>
+                      Apply via Email
+                    </a>
                   </div>
                 </motion.div>
               ))}
@@ -219,13 +210,6 @@ const CareersPage = () => {
 
         </div>
       </section>
-
-      {/* Dynamic Apply Modal */}
-      <ApplyModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        jobTitle={activeJobTitle}
-      />
 
     </div>
   );

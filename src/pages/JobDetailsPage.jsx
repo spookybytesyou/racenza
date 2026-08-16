@@ -1,15 +1,13 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Briefcase, MapPin, Building2, Clock, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
-import ApplyModal from '../components/ApplyModal';
+import { ArrowLeft, Briefcase, MapPin, Building2, Clock, CheckCircle2, AlertCircle, Loader2, Mail } from 'lucide-react';
 
 const JobDetailsPage = () => {
   const { jobId } = useParams();
   const [job, setJob] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(() => {
     fetch('/jobs.json')
@@ -138,12 +136,13 @@ const JobDetailsPage = () => {
                 </span>
               </div>
               <div className="flex flex-col sm:items-end justify-center pt-2 sm:pt-0">
-                <button
-                  onClick={() => setModalOpen(true)}
-                  className="btn-luxury-gold px-6 py-2.5 rounded-full text-xs font-semibold w-full sm:w-auto text-center"
+                <a
+                  href={`mailto:info@racenza.com?subject=Application for ${encodeURIComponent(job.title)}`}
+                  className="btn-luxury-gold px-6 py-2.5 rounded-full text-xs font-semibold w-full sm:w-auto text-center flex items-center justify-center gap-1.5"
                 >
-                  Apply Now
-                </button>
+                  <Mail className="w-3.5 h-3.5" />
+                  Apply via Email
+                </a>
               </div>
             </div>
           </motion.div>
@@ -248,23 +247,17 @@ const JobDetailsPage = () => {
               If your background aligns with this specification, we would love to schedule a briefing with our director.
             </p>
 
-            <button
-              onClick={() => setModalOpen(true)}
-              className="btn-luxury-gold px-8 py-3.5 rounded-full text-base font-bold flex items-center justify-center cursor-pointer"
+            <a
+              href={`mailto:info@racenza.com?subject=Application for ${encodeURIComponent(job.title)}`}
+              className="btn-luxury-gold px-8 py-3.5 rounded-full text-base font-bold flex items-center justify-center gap-2 cursor-pointer"
             >
-              Submit Application
-            </button>
+              <Mail className="w-5 h-5" />
+              Apply via Email
+            </a>
           </motion.div>
 
         </div>
       </section>
-
-      {/* Application Modal */}
-      <ApplyModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        jobTitle={job.title}
-      />
 
     </div>
   );

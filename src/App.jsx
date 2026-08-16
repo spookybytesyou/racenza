@@ -13,6 +13,8 @@ import ContactPage from './pages/ContactPage';
 import SolutionsPage from './pages/SolutionsPage';
 import CareersPage from './pages/CareersPage';
 import JobDetailsPage from './pages/JobDetailsPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsOfServicePage from './pages/TermsOfServicePage';
 import ScrollToHashElement from './components/ScrollToHashElement';
 
 // Homepage Component assembling all scrollable sections in standard scroll sequence
@@ -55,6 +57,8 @@ function App() {
           <Route path="/solutions" element={<SolutionsPage />} />
           <Route path="/careers" element={<CareersPage />} />
           <Route path="/careers/:jobId" element={<JobDetailsPage />} />
+          <Route path="/privacy" element={<PrivacyPolicyPage />} />
+          <Route path="/terms" element={<TermsOfServicePage />} />
         </Routes>
 
         {/* Sleek dark-themed corporate Footer (Visible across all routes) */}

@@ -1,79 +1,6 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, Phone, MapPin, CheckCircle2, Send, Loader2 } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 const ContactSection = () => {
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    projectType: 'Artificial Intelligence Solutions',
-    message: ''
-  });
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      setError('Please fill in all required fields.');
-      return;
-    }
-
-    setLoading(true);
-    setError('');
-
-    try {
-      const web3FormsData = {
-        access_key: "c0bc1374-8f70-4383-84bc-02fade754efe",
-        subject: `[Racenza Website] New Inquiry: ${formData.projectType}`,
-        from_name: "Racenza Contact Form",
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        projectType: formData.projectType,
-        message: formData.message
-      };
-
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(web3FormsData),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setFormSubmitted(true);
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          projectType: 'Artificial Intelligence Solutions',
-          message: ''
-        });
-      } else {
-        setError(data.error || 'Failed to submit form. Please try again.');
-      }
-    } catch {
-      setError('Network error. Please check your connection and try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const projectTypes = [
-    "Artificial Intelligence Solutions",
-    "Website Development",
-    "Web Application Development",
-    "SaaS Product Development",
-    "Custom Software Development",
-    "IT Consulting"
-  ];
 
   return (
     <section id="contact" className="w-full py-20 sm:py-24 bg-[#FFF0F5]/85 relative z-20 px-6 sm:px-8 lg:px-12 scroll-mt-20">
@@ -130,157 +57,32 @@ const ContactSection = () => {
           </div>
         </div>
 
-        {/* Right Side: Interactive Booking Form */}
-        <div className="lg:col-span-7 flex flex-col justify-center bg-white/20 border border-white/30 p-8 sm:p-10 rounded-3xl backdrop-blur-lg shadow-glass-glow relative overflow-hidden">
+        {/* Right Side: Direct Email CTA Card */}
+        <div className="lg:col-span-7 flex flex-col justify-center items-center text-center bg-white/20 border border-white/30 p-8 sm:p-12 rounded-3xl backdrop-blur-lg shadow-glass-glow relative overflow-hidden">
+          
+          <div className="w-16 h-16 rounded-2xl bg-racenza-gold/10 border border-racenza-gold/30 flex items-center justify-center mb-6 shadow-premium-glow">
+            <Mail className="w-8 h-8 text-racenza-gold" />
+          </div>
 
-          <AnimatePresence mode="wait">
-            {!formSubmitted ? (
-              <motion.form
-                key="booking-form"
-                onSubmit={handleSubmit}
-                initial={{ opacity: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                className="flex flex-col gap-6 w-full text-left"
-              >
-                {/* Name */}
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="name" className="font-inter text-xs font-bold uppercase tracking-wider text-gray-600">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Jane Doe"
-                    className="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none font-inter text-sm text-gray-800 transition-all duration-300 shadow-sm"
-                  />
-                </div>
+          <h3 className="font-playfair text-2xl sm:text-4xl font-bold text-gray-900 mb-4 tracking-tight">
+            Email Us Directly
+          </h3>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Email */}
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="email" className="font-inter text-xs font-bold uppercase tracking-wider text-gray-600">
-                      Corporate Email *
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="jane@company.com"
-                      className="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none font-inter text-sm text-gray-800 transition-all duration-300 shadow-sm"
-                    />
-                  </div>
+          <p className="font-inter text-sm sm:text-base text-gray-600 max-w-md leading-relaxed mb-8">
+            Have a project requirement or consultation query? Skip the forms and send your brief directly to our strategic leadership team.
+          </p>
 
-                  {/* Phone */}
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="phone" className="font-inter text-xs font-bold uppercase tracking-wider text-gray-600">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="Phone No."
-                      className="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none font-inter text-sm text-gray-800 transition-all duration-300 shadow-sm"
-                    />
-                  </div>
-                </div>
+          <a
+            href="mailto:info@racenza.com"
+            className="btn-luxury-gold px-8 py-4 rounded-full text-base sm:text-lg font-bold flex items-center justify-center gap-3 shadow-lg hover:scale-105 transition-transform duration-300"
+          >
+            <Mail className="w-5 h-5" />
+            <span>info@racenza.com</span>
+          </a>
 
-                {/* Project Type */}
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="projectType" className="font-inter text-xs font-bold uppercase tracking-wider text-gray-600">
-                    Required Service *
-                  </label>
-                  <select
-                    id="projectType"
-                    value={formData.projectType}
-                    onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none font-inter text-sm text-gray-700 transition-all duration-300 shadow-sm appearance-none cursor-pointer"
-                  >
-                    {projectTypes.map(type => (
-                      <option key={type} value={type} className="bg-[#FFF0F5]">
-                        {type}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Message */}
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="message" className="font-inter text-xs font-bold uppercase tracking-wider text-gray-600">
-                    Project Brief & Goals *
-                  </label>
-                  <textarea
-                    id="message"
-                    required
-                    rows={4}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tell us about your timeline, goals, and budget..."
-                    className="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none font-inter text-sm text-gray-800 transition-all duration-300 shadow-sm resize-none"
-                  />
-                </div>
-
-                {error && (
-                  <div className="text-red-500 font-inter text-sm bg-red-50/50 p-3 rounded-xl border border-red-200">
-                    {error}
-                  </div>
-                )}
-
-                {/* Submit button */}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="btn-luxury-gold px-8 py-4 rounded-full text-base font-bold flex items-center justify-center gap-2 mt-2 w-full sm:w-fit cursor-pointer disabled:opacity-70"
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin" />
-                      Sending Request...
-                    </>
-                  ) : (
-                    <>
-                      Book Consultation Now
-                      <Send className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
-              </motion.form>
-            ) : (
-              /* Success State */
-              <motion.div
-                key="booking-success"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6 }}
-                className="flex flex-col items-center justify-center text-center p-8 w-full"
-              >
-                <div className="w-16 h-16 rounded-2xl bg-racenza-gold/10 border border-racenza-gold/30 flex items-center justify-center mb-6 shadow-premium-glow">
-                  <CheckCircle2 className="w-8 h-8 text-racenza-gold" />
-                </div>
-
-                <h3 className="font-playfair text-2xl sm:text-3xl font-bold text-gray-900 mb-3 tracking-tight">
-                  Consultation Request Received
-                </h3>
-
-                <p className="font-inter text-sm sm:text-base text-gray-600 max-w-md leading-relaxed mb-6">
-                  Thank you! Our USA account strategy director will review your details and call you within 1 business hour.
-                </p>
-
-                <button
-                  onClick={() => setFormSubmitted(false)}
-                  className="btn-glass-luxury px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer"
-                >
-                  Send another request
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          <p className="font-inter text-xs text-gray-500 mt-6">
+            We usually respond to all corporate inquiries within 1 business hour.
+          </p>
 
         </div>
 
